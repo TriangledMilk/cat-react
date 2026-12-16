@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import CoinCollection from './coinCollection.jsx'
+import goldCoinImage from './assets/gold_catcoin.png'
 
 const GRAMS_PER_TROY_OUNCE = 31.1034768
 // conversion fun :D
@@ -303,7 +304,7 @@ function App() { // the actual guts of the app - specifically the form and the l
   return (// the actual JSX that renders the form and the list of coins)
     <>
       <header className="page-header">
-        <h1 id="title">Coin Catalogue</h1>
+        <h1 id="title">Coin Cat·alogue</h1>
       </header>
 
       <main className="layout">

@@ -1,3 +1,9 @@
+#title-img {
+  max-width: 2rem;
+  height: auto;
+  
+}
+
 .page-header {
   padding: 2rem 1rem 0;
   text-align: center;
