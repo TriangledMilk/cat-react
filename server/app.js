@@ -2,6 +2,9 @@ import express from 'express';
 import mongoose from 'mongoose';
 import { connectDatabase } from './database.js';
 import { CoinEntry } from './coin-collection.js';
+// LLM added code - metal price
+import { fetchMetalPrice, MetalPriceError } from './metal-price.js';
+// LLM added code - metal price
 
 export const app = express();
 app.use(express.json({ limit: '16kb' }));
@@ -26,15 +29,49 @@ app.put('/api/coin-collection/:id', async (req, res, next) => {
   try {
     const { id } = req.params;
     const {
-      name, circulation_or_bullion, gold_or_silver, purity, count, weight_g, weight_toz, AMW_toz, number, production_run, description
+      name, circulation_or_bullion, gold_or_silver, purity, count, weight_g, weight_toz, AMW_toz, number, production_run,
+      // Added from LLM - date picker
+      purchase_date,
+      // Added from LLM - date picker
+      description
     } = req.body || {};
     await connectDatabase();
-    const item = await CoinEntry.findByIdAndUpdate(
-      id,
-      { name, circulation_or_bullion, gold_or_silver, purity, count, weight_g, weight_toz, AMW_toz, number, production_run, description },
-      { new: true, runValidators: true }
-    );
+    const item = await CoinEntry.findById(id);
     if (!item) return res.status(404).json({ error: 'Coin not found.' });
+
+    // LLM added code - metal price
+    const nextPurchaseDate =
+      purchase_date === undefined ? item.purchase_date : purchase_date;
+    const nextMetal = gold_or_silver ?? item.gold_or_silver;
+    const quoteIsCurrent =
+      item.purchase_date === nextPurchaseDate &&
+      item.gold_or_silver === nextMetal &&
+      item.metal_price_at_purchase;
+    const metalPriceAtPurchase = nextPurchaseDate == null
+      ? null
+      : quoteIsCurrent
+        ? item.metal_price_at_purchase
+        : await fetchMetalPrice(nextPurchaseDate, nextMetal);
+    // LLM added code - metal price
+
+    item.set({
+      name,
+      circulation_or_bullion,
+      gold_or_silver,
+      purity,
+      count,
+      weight_g,
+      weight_toz,
+      AMW_toz,
+      number,
+      production_run,
+      purchase_date: nextPurchaseDate,
+      // LLM added code - metal price
+      metal_price_at_purchase: metalPriceAtPurchase,
+      // LLM added code - metal price
+      description,
+    });
+    await item.save();
     res.json(item);
   } catch (error) {
     next(error);
@@ -56,13 +93,26 @@ app.get('/api/coin-collection', async (req, res, next) => {
 app.post('/api/coin-collection', async (req, res, next) => {
   try {
     const {
-      name, circulation_or_bullion, gold_or_silver, purity, count, weight_g, weight_toz, AMW_toz, number, production_run, description
+      name, circulation_or_bullion, gold_or_silver, purity, count, weight_g, weight_toz, AMW_toz, number, production_run,
+      // Added from LLM - date picker
+      purchase_date,
+      // Added from LLM - date picker
+      description
     } = req.body || {};
     const item = new CoinEntry({
-      name, circulation_or_bullion, gold_or_silver, purity, count, weight_g, weight_toz, AMW_toz, number, production_run, description
+      name, circulation_or_bullion, gold_or_silver, purity, count, weight_g, weight_toz, AMW_toz, number, production_run,
+      // Added from LLM - date picker
+      purchase_date,
+      // Added from LLM - date picker
+      description
     });
     await item.validate();
     await connectDatabase();
+    // LLM added code - metal price
+    item.metal_price_at_purchase = purchase_date == null
+      ? null
+      : await fetchMetalPrice(purchase_date, gold_or_silver);
+    // LLM added code - metal price
     await item.save();
     res.status(201).json(item);
   } catch (error) {
@@ -71,6 +121,11 @@ app.post('/api/coin-collection', async (req, res, next) => {
 });
 
 app.use((error, req, res, next) => {
+  // LLM added code - metal price
+  if (error instanceof MetalPriceError) {
+    return res.status(error.statusCode).json({ error: error.message });
+  }
+  // LLM added code - metal price
   if (error instanceof mongoose.Error.ValidationError || error instanceof mongoose.Error.CastError) {
     return res.status(400).json({ error: 'Please check the coin item fields and try again.' });
   }

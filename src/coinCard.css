@@ -1,0 +1,45 @@
+.coin-item {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.coinImg {
+    display: flex;
+    flex: 0 0 100px;
+    align-self: stretch;
+    align-items: center;
+}
+
+.coin-image {
+    display: block;
+    width: 100%;
+    max-width: 100px;
+    height: auto;
+    object-fit: contain;
+}
+
+.coin-details {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.experience-heading,
+.coin-actions {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.coin-details p {
+    margin: 0 0 0.5rem;
+}
+
+.coin-type,
+.coin-count{
+    color: var(--muteCream);
+}

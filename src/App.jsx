@@ -9,6 +9,9 @@ const EMPTY_FORM = {
   name: '',
   number: '',
   production_run: '',
+  // Added from LLM - date picker
+  purchase_date: '',
+  // Added from LLM - date picker
   description: '',
   circulation_or_bullion: '',
   gold_or_silver: '',
@@ -176,6 +179,11 @@ function App() { // the actual guts of the app - specifically the form and the l
       number: Number(form.number),
       count: Number(form.number),
       production_run: form.production_run.trim(),
+      // Added from LLM - date picker
+      purchase_date: form.purchase_date
+        ? Math.floor(Date.parse(`${form.purchase_date}T00:00:00.000Z`) / 1000)
+        : null,
+      // Added from LLM - date picker
       description: form.description.trim(),
       circulation_or_bullion: form.circulation_or_bullion,
       gold_or_silver: form.gold_or_silver,
@@ -235,6 +243,12 @@ function App() { // the actual guts of the app - specifically the form and the l
       name: coin.name,
       number: String(coin.number),
       production_run: coin.production_run,
+      // Added from LLM - date picker
+      purchase_date:
+        Number.isFinite(coin.purchase_date)
+          ? new Date(coin.purchase_date * 1000).toISOString().slice(0, 10)
+          : '',
+      // Added from LLM - date picker
       description: coin.description,
       circulation_or_bullion: coin.circulation_or_bullion,
       gold_or_silver: coin.gold_or_silver,
@@ -362,6 +376,23 @@ function App() { // the actual guts of the app - specifically the form and the l
                 </span>
               </div>
             </div>
+
+            {/* Added from LLM - date picker */}
+            <div className="field">
+              <label htmlFor="purchase-date">Date of purchase (optional)</label>
+              <input
+                id="purchase-date"
+                name="purchase_date"
+                type="date"
+                value={form.purchase_date}
+                onChange={handleChange}
+                aria-describedby="purchase-date-help"
+              />
+              <span className="field-help" id="purchase-date-help">
+                Completely optional, but may be helpful :D
+              </span>
+            </div>
+            {/* Added from LLM - date picker */}
 
             <div className="field">
               <label htmlFor="description">Description</label>

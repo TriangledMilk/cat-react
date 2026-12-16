@@ -78,6 +78,9 @@ fieldset.field {
 
 input[type="number"],
 input[type="text"],
+/* Added from LLM - date picker */
+input[type="date"],
+/* Added from LLM - date picker */
 select,
 textarea {
   box-sizing: border-box;
@@ -177,6 +180,14 @@ button:focus-visible {
   color: var(--warningRed);
   font-size: 0.85rem;
 }
+
+/* Added from LLM - date picker */
+.field-help {
+  margin-top: 0.25rem;
+  color: var(--muteCream);
+  font-size: 0.85rem;
+}
+/* Added from LLM - date picker */
 
 .form-actions,
 .coin-actions {
