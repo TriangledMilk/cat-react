@@ -304,7 +304,7 @@ function App() { // the actual guts of the app - specifically the form and the l
   return (// the actual JSX that renders the form and the list of coins)
     <>
       <header className="page-header">
-        <h1 id="title">Coin Cat·alogue</h1>
+        <h1 id="title"> <span><img src={goldCoinImage} alt="Gold Coin" id="title-img"/></span>Coin Cat·alogue</h1>
       </header>
 
       <main className="layout">
