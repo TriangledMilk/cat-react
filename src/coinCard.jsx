@@ -17,7 +17,20 @@ const coinImages = {
     silver: silverCoinImage,
 }
 
+// LLM added code - metal price
+const cadPriceFormatter = new Intl.NumberFormat(undefined, {
+    style: 'currency',
+    currency: 'CAD',
+})
+// LLM added code - metal price
+
 function CoinCard({ coin, onEdit, onDelete }) {
+    // LLM added code - metal price
+    const metalValueAtPurchase = coin.metal_price_at_purchase
+        ? coin.AMW_toz * coin.metal_price_at_purchase.ask
+        : null
+    // LLM added code - metal price
+
     return (
         <article className="coin-item">
 
@@ -49,11 +62,14 @@ function CoinCard({ coin, onEdit, onDelete }) {
                 {/* Added from LLM - date picker */}
                 {/* LLM added code - metal price */}
                 {coin.metal_price_at_purchase && (
-                    <p className="coin-specs">
-                        Metal quote at purchase (CAD / troy oz): ask {coin.metal_price_at_purchase.ask.toFixed(2)}, bid {coin.metal_price_at_purchase.bid.toFixed(2)}
-                        {coin.metal_price_at_purchase.mid > 0 &&
-                            `, mid ${coin.metal_price_at_purchase.mid.toFixed(2)}`}
-                    </p>
+                    <>
+                        {/* <p className="coin-specs">
+                            Metal price at purchase (CAD / troy oz): {cadPriceFormatter.format(coin.metal_price_at_purchase.ask)}
+                        </p>*/}
+                        <p className="coin-specs">
+                            Metal value at purchase (per coin): {cadPriceFormatter.format(metalValueAtPurchase)}
+                        </p>
+                    </>
                 )}
                 {/* LLM added code - metal price */}
                 <p className="coin-description">{coin.description}</p>
