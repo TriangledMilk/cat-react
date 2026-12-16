@@ -1,0 +1,53 @@
+:root {
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--background);
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --cream: #f4f3ee;
+  --muteRed: #af3e2c;
+  --muteCyan: #2c7faf;
+  --text: #fff;
+  --muteWarmGrey: #262020;
+  --muteCream: #c7c8d1;
+  --muteCoolGrey: #242528;
+  --background: #141414;
+  --silver: #a9a9a9;
+  --gold: #dabc15;
+  --warningRed: #c64a27;
+  --cautionYellow: #ccb531;
+  --goodGreen: #58bc43;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Zalando Sans Expanded", sans-serif;
+  font-size: clamp(2rem, 8vw, 3rem);
+  font-optical-sizing: auto;
+  font-weight: 700;
+  text-align: center;
+}
+
+h2,
+h3,
+p {
+  line-height: 1.5;
+}
